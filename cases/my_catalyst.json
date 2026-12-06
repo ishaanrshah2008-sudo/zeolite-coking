@@ -1,0 +1,33 @@
+{
+  "name": "my catalyst",
+  "source": "PLACEHOLDER values - replace with numbers from a cited paper",
+  "conditions": {
+    "T_C": 450,
+    "C_s_mol_m3": 20.0,
+    "time_on_stream_h": 1500,
+    "lifetime_rate_fraction": 0.5
+  },
+  "pellet": {
+    "diameter_mm": 3.0,
+    "D_e0_m2_s": 5e-09
+  },
+  "reaction": {
+    "k_ref_1_s": 2.0,
+    "T_ref_C": 450,
+    "Ea_kJ_mol": 80
+  },
+  "coking": {
+    "k_c_ref": 1e-08,
+    "T_ref_C": 450,
+    "Ea_kJ_mol": 120,
+    "n": 1,
+    "alpha": 20.0,
+    "law": "exponential",
+    "precursor_is_reactant": true,
+    "C_A_mol_m3": null
+  },
+  "pore_blockage": {
+    "C_c_max": 0.25,
+    "beta": 2.0
+  }
+}

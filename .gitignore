@@ -1,0 +1,17 @@
+# Python cache files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated results (anyone can regenerate them by running a case)
+results/
+
+# Editor / OS clutter
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Virtual environments
+venv/
+.venv/
