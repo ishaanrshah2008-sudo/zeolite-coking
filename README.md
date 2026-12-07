@@ -29,7 +29,10 @@ film resistance.
 ## Project layout
 ```
 zeocoke/        model code (pure functions, no plotting)
-tests/          pytest checks against hand calculations and known limits
+tests/          pytest checks against hand calculations and known limits    
 examples/       runnable demo scripts
 data/           parameter sets from literature, each with a citation
+
 ```
+# Model Limitations
+-  The model assumes that coke is spread evenly through the pellet. With severe blockage, coke really only tends to pile up near the outer shell and at th epore mouths, so it can choke the pellet with even less total coke that what this model predicts.

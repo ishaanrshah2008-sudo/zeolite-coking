@@ -10,6 +10,7 @@ CatalystCase, runs the simulation, and writes:
 """
 
 import csv
+import io
 import json
 import math
 import pathlib
@@ -95,7 +96,12 @@ def load_case(path):
     except json.JSONDecodeError as e:
         raise CaseFileError(f"{path.name} isn't valid JSON (line {e.lineno}): {e.msg}. "
                             "Check for a missing comma or quote.")
+    return case_from_dict(raw, default_name=path.stem)
 
+
+def case_from_dict(raw, default_name="unnamed case"):
+    """Build (CatalystCase, settings) from case data already in a Python dict.
+    Used by load_case (JSON files) and by the Streamlit app (sidebar inputs)."""
     for section in ("conditions", "pellet", "reaction", "coking", "pore_blockage"):
         if section not in raw:
             raise CaseFileError(f'The case file needs a "{section}" section.')
@@ -122,7 +128,7 @@ def load_case(path):
         raise CaseFileError('Set coking "C_A_mol_m3" when "precursor_is_reactant" is false.')
 
     case = CatalystCase(
-        name=raw.get("name", path.stem),
+        name=raw.get("name", default_name),
         R=_positive(_get(pel, "diameter_mm", "pellet"), "pellet diameter_mm") / 2 / 1000,
         k=k,
         D_e0=_positive(_get(pel, "D_e0_m2_s", "pellet"), "pellet D_e0_m2_s"),
@@ -205,18 +211,31 @@ def _summary_text(case, settings, out):
     return "\n".join(lines) + "\n"
 
 
-def _write_csv(path, out):
+def timeseries_csv_text(out):
+    """Results over time as CSV text (hours, wt%, and SI units)."""
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["time_h", "coke_wt_pct", "activity", "D_e_m2_s", "phi",
+                "eta", "rate_mol_m3_s", "rate_relative"])
     cols = ["t", "C_c", "a", "D_e", "phi", "eta", "rate", "rate_rel"]
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["time_h", "coke_wt_pct", "activity", "D_e_m2_s", "phi",
-                    "eta", "rate_mol_m3_s", "rate_relative"])
-        for row in zip(*(out[c] for c in cols)):
-            t, C_c, *rest = row
-            w.writerow([f"{t/3600:.4f}", f"{C_c*100:.5f}"] + [f"{v:.6g}" for v in rest])
+    for row in zip(*(out[c] for c in cols)):
+        t, C_c, *rest = row
+        w.writerow([f"{t/3600:.4f}", f"{C_c*100:.5f}"] + [f"{v:.6g}" for v in rest])
+    return buf.getvalue()
+
+
+def _write_csv(path, out):
+    pathlib.Path(path).write_text(timeseries_csv_text(out), encoding="utf-8")
 
 
 def _plot(path, case, settings, out):
+    fig = make_figure(case, settings, out)
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
+def make_figure(case, settings, out):
+    """The 4-panel results figure (returned, not saved)."""
     h = out["t"] / 3600
     fig, ax = plt.subplots(2, 2, figsize=(10, 7))
     ax = ax.ravel()
@@ -235,8 +254,7 @@ def _plot(path, case, settings, out):
         a.grid(alpha=0.3)
     fig.suptitle(f"{case.name}  ({settings['T_C']:g} °C)")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
+    return fig
 
 
 def write_template(path):
