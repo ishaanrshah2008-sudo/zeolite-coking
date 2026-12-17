@@ -1,0 +1,37 @@
+{
+  "name": "ZSM-5 MFI(L)150, 2300 nm: n-hexane cracking (Konno 2012)",
+  "source": "Konno et al., Chem. Eng. J. 207-208 (2012) 490-496, doi:10.1016/j.cej.2012.06.157",
+  "notes": "Fresh kinetics verified against Tables 1-3. k: MFI(S)150 value used for all Si/Al=150 samples (as in the paper). Density 1786.6 kg/m3 back-calculated from Table 3 phi (paper gives none; matches MFI framework ~1790). D_eff extrapolated by the authors from silicalite-1 uptake below 573 K. Slab geometry, L = size/2, as in the paper. Coking: fitted to coke 7.5 wt% and k_coked/k_fresh,app = 0.637 at 50 h; beta = 0 (no coked diffusivity reported). Coking Ea unknown, so coking does not change with temperature. Valid near 650 C only.",
+  "conditions": {
+    "T_C": 650.0,
+    "C_s_mol_m3": 2.8795,
+    "time_on_stream_h": 50,
+    "lifetime_rate_fraction": 0.5,
+    "initial_conversion": 0.947
+  },
+  "pellet": {
+    "geometry": "slab",
+    "size_nm": 2300,
+    "density_kg_m3": 1786.6,
+    "D_e0_m2_s": 1.3e-11
+  },
+  "reaction": {
+    "k_ref_m3_kg_s": 0.0104,
+    "T_ref_C": 650.0,
+    "Ea_kJ_mol": 126
+  },
+  "coking": {
+    "k_c_ref": 2.843e-07,
+    "T_ref_C": 650.0,
+    "Ea_kJ_mol": null,
+    "n": 1,
+    "alpha": 8.286,
+    "law": "exponential",
+    "precursor_is_reactant": true,
+    "C_A_mol_m3": null
+  },
+  "pore_blockage": {
+    "C_c_max": 1.0,
+    "beta": 0.0
+  }
+}

@@ -78,7 +78,7 @@ def simulate_coking(t_end, C_A, k_c, n, alpha, law="exponential",
             "lifetime": lifetime}
 
 
-def rate_with_site_loss(a, R, k, D_e, C_s):
+def rate_with_site_loss(a, R, k, D_e, C_s, geometry="sphere"):
     """Observed rate per pellet volume when a fraction (1 - a) of sites is dead.
 
     Dead sites lower the effective rate constant to k*a. This also lowers the
@@ -87,5 +87,5 @@ def rate_with_site_loss(a, R, k, D_e, C_s):
     """
     a = np.asarray(a, float)
     k_eff = k * a
-    eta = effectiveness_factor(thiele_modulus(R, k_eff, D_e))
+    eta = effectiveness_factor(thiele_modulus(R, k_eff, D_e, geometry), geometry)
     return eta * k_eff * C_s, eta
